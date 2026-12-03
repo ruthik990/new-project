@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — ColdGuard AI</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./firebase-config.js"></script>
+  <script src="./auth.js" defer></script>
+</head>
+<body data-page="login">
+  <div class="auth">
+    <section class="auth-hero">
+      <div class="brand" style="padding:0">
+        <div class="brand-mark"><i data-icon="logo"></i></div>
+        <div><div class="brand-name">ColdGuard <span>AI</span></div><div class="brand-sub">Smart cold chain monitoring</div></div>
+      </div>
+      <div>
+        <h1>Keep every cold chain <span>within range.</span></h1>
+        <p>Log manual temperature readings for dairy, vaccines, medicines, frozen food and fresh produce — and see deviations the moment they happen.</p>
+        <ul class="feature-list">
+          <li><span class="fi"><i data-icon="thermo"></i></span>Product-specific ranges with transparent warning &amp; critical rules</li>
+          <li><span class="fi"><i data-icon="bell"></i></span>Timestamped alerts with acknowledgement trail</li>
+          <li><span class="fi"><i data-icon="cpu"></i></span>Fruit spoilage ML model with real held-out metrics</li>
+          <li><span class="fi"><i data-icon="file"></i></span>Batch, alert and history reports in CSV &amp; PDF</li>
+        </ul>
+      </div>
+      <div class="foot">ColdGuard AI v1.0.0 · Readings are entered manually — no sensors required.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <!-- Shown when Firebase is not configured -->
+        <div id="setupCard" class="hidden">
+          <h2>Connect Firebase</h2>
+          <p class="lead">ColdGuard AI stores data in <strong>your own</strong> Firebase project. It is not configured yet.</p>
+          <ol class="setup-steps">
+            <li>Create a project at <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>.</li>
+            <li>Enable <strong>Authentication → Email/Password</strong>.</li>
+            <li>Create a <strong>Cloud Firestore</strong> database.</li>
+            <li>Register a Web app and paste its config into <code>firebase-config.js</code>.</li>
+            <li>Publish <code>firestore.rules</code>, then reload this page.</li>
+          </ol>
+          <div class="divider">or</div>
+          <a class="btn btn-ghost btn-block hidden" id="demoBtn" href="index.html?demo=1"><i data-icon="sparkles"></i>Continue in demo mode (nothing is saved)</a>
+          <p class="small muted" style="margin-top:12px">Demo mode keeps data in browser memory only. It never claims to save anything to the cloud.</p>
+        </div>
+
+        <!-- Sign in -->
+        <div id="loginCard" class="hidden">
+          <h2>Welcome back</h2>
+          <p class="lead">Sign in to your ColdGuard workspace.</p>
+          <div id="msg"></div>
+          <form id="loginForm" novalidate>
+            <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" autocomplete="email" required maxlength="120"></div>
+            <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+            <div style="display:flex;justify-content:flex-end;margin:-6px 0 16px"><a href="#" id="forgotLink" class="small">Forgot password?</a></div>
+            <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Sign in</button>
+          </form>
+          <p class="alt">New to ColdGuard? <a href="register.html">Create an account</a></p>
+        </div>
+
+        <!-- Password reset -->
+        <div id="resetCard" class="hidden">
+          <h2>Reset password</h2>
+          <p class="lead">We'll email you a link to choose a new password.</p>
+          <div id="resetMsg"></div>
+          <form id="resetForm" novalidate>
+            <div class="field"><label for="resetEmail">Email</label><input class="input" id="resetEmail" type="email" autocomplete="email" required maxlength="120"></div>
+            <button class="btn btn-primary btn-block" id="resetBtn" type="submit">Send reset link</button>
+          </form>
+          <p class="alt"><a href="#" id="backToLogin">Back to sign in</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
