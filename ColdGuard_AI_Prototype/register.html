@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — ColdGuard AI</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./firebase-config.js"></script>
+  <script src="./auth.js" defer></script>
+</head>
+<body data-page="register">
+  <div class="auth">
+    <section class="auth-hero">
+      <div class="brand" style="padding:0">
+        <div class="brand-mark"><i data-icon="logo"></i></div>
+        <div><div class="brand-name">ColdGuard <span>AI</span></div><div class="brand-sub">Smart cold chain monitoring</div></div>
+      </div>
+      <div>
+        <h1>Keep every cold chain <span>within range.</span></h1>
+        <p>Log manual temperature readings for dairy, vaccines, medicines, frozen food and fresh produce — and see deviations the moment they happen.</p>
+        <ul class="feature-list">
+          <li><span class="fi"><i data-icon="thermo"></i></span>Product-specific ranges with transparent warning &amp; critical rules</li>
+          <li><span class="fi"><i data-icon="bell"></i></span>Timestamped alerts with acknowledgement trail</li>
+          <li><span class="fi"><i data-icon="cpu"></i></span>Fruit spoilage ML model with real held-out metrics</li>
+          <li><span class="fi"><i data-icon="file"></i></span>Batch, alert and history reports in CSV &amp; PDF</li>
+        </ul>
+      </div>
+      <div class="foot">ColdGuard AI v1.0.0 · Readings are entered manually — no sensors required.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div id="setupCard" class="hidden">
+          <h2>Firebase not configured</h2>
+          <p class="lead">Registration needs Firebase Authentication. Add your project's config to <code>firebase-config.js</code> (see README), then reload.</p>
+          <a class="btn btn-ghost btn-block" href="login.html">Back</a>
+        </div>
+        <div id="registerCard" class="hidden">
+          <h2>Create your account</h2>
+          <p class="lead">After registering you can create an organization or join one you were invited to.</p>
+          <div id="msg"></div>
+          <form id="registerForm" novalidate>
+            <div class="field"><label for="name">Full name</label><input class="input" id="name" autocomplete="name" required maxlength="80"></div>
+            <div class="field"><label for="email">Work email</label><input class="input" id="email" type="email" autocomplete="email" required maxlength="120"></div>
+            <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+              <div class="hint">At least 8 characters, including a letter and a number.</div></div>
+            <div class="field"><label for="confirm">Confirm password</label><input class="input" id="confirm" type="password" autocomplete="new-password" required maxlength="128"></div>
+            <button class="btn btn-primary btn-block" id="registerBtn" type="submit">Create account</button>
+          </form>
+          <p class="alt">Already registered? <a href="login.html">Sign in</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

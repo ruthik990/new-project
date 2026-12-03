@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ColdGuard AI — Dashboard</title>
+  <meta name="description" content="ColdGuard AI — Smart Cold Chain Monitoring System">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="./firebase-config.js"></script>
+  <script src="./model.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="loading-screen" id="loading">
+    <div class="inner"><div class="brand-mark"><i data-icon="logo"></i></div>Loading ColdGuard AI…</div>
+  </div>
+
+  <div class="loading-screen hidden" id="onboarding" style="overflow:auto;padding:24px"></div>
+  <div class="loading-screen hidden" id="fatal" style="padding:24px"></div>
+
+  <div class="app hidden" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><i data-icon="logo"></i></div>
+        <div><div class="brand-name">ColdGuard <span>AI</span></div><div class="brand-sub">Smart cold chain monitoring</div></div>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <div class="nav-label">Monitor</div>
+        <a href="#/dashboard" data-page="dashboard"><i data-icon="dashboard"></i>Dashboard</a>
+        <a href="#/add" data-page="add"><i data-icon="plusCircle"></i>Add Reading</a>
+        <a href="#/history" data-page="history"><i data-icon="list"></i>Reading History</a>
+        <a href="#/batches" data-page="batches"><i data-icon="box"></i>Batch Monitoring</a>
+        <a href="#/alerts" data-page="alerts"><i data-icon="bell"></i>Alerts<span class="badge-count hidden" id="alertCount">0</span></a>
+        <div class="nav-label">Intelligence</div>
+        <a href="#/ml" data-page="ml"><i data-icon="cpu"></i>ML Prediction</a>
+        <a href="#/analytics" data-page="analytics"><i data-icon="chart"></i>Analytics</a>
+        <a href="#/reports" data-page="reports"><i data-icon="file"></i>Reports</a>
+        <div class="nav-label">Organization</div>
+        <a href="#/settings" data-page="settings"><i data-icon="settings"></i>Settings</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="avatar" id="avatar">?</div>
+          <div style="min-width:0;flex:1"><div class="name" id="userName"></div><div class="role" id="userRole"></div></div>
+          <button class="icon-btn" id="logoutBtn" title="Sign out" aria-label="Sign out"><i data-icon="logout"></i></button>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"><i data-icon="menu"></i></button>
+        <div><h1 id="pageTitle">Dashboard</h1><div class="crumb" id="pageCrumb"></div></div>
+        <div class="spacer"></div>
+        <span class="conn-pill" id="connPill"><span class="dot"></span><span class="txt">Connecting…</span></span>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" title="Reload data"><i data-icon="refresh"></i></button>
+      </header>
+      <main class="content">
+        <div class="banner warn hidden" id="demoBanner">
+          <i data-icon="alert"></i>
+          <div><strong>Demo mode — Firebase is not configured.</strong> Data lives only in this browser tab's memory and is <strong>not saved to the cloud</strong>; reloading clears it. Add your Firebase config to <code>firebase-config.js</code> for real storage.</div>
+          <button class="btn btn-ghost btn-sm" id="demoSeed">Load illustrative sample readings</button>
+        </div>
+        <div id="page"></div>
+      </main>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
